@@ -13,8 +13,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "WorkBot · Plank AI FDE Course",
-  description: "WorkBot, the course project for Plank's AI FDE course.",
+  title: {
+    template: "%s · WorkBot",
+    default: "WorkBot",
+  },
+  description:
+    "WorkBot is an enterprise workflow platform, built as the project for Plank's AI FDE course.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
