@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/card";
 
 export const metadata: Metadata = {
-  title: "Page not found · WorkBot",
+  title: "Page not found",
 };
 
 export default function NotFound() {

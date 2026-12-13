@@ -11,7 +11,7 @@ import {
 import { commit, environment } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Settings · WorkBot",
+  title: "Settings",
 };
 
 const environmentVariant = {
