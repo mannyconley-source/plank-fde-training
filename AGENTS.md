@@ -38,7 +38,7 @@ component that needs it, not on a page or layout. Fetch data in Server
 Components.
 
 **One module reads **`process.env`
-`src/lib/env.ts` is the only file that reads `process.env`. It checks that
+`src/lib/config.ts` is the only file that reads `process.env`. It checks that
 each variable is present and exports typed values; everything else imports
 from it. Secrets never go in variables prefixed `NEXT_PUBLIC_`, because those
 are sent to the browser.
