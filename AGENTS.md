@@ -1,17 +1,47 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# AGENTS.md
 
-## This is NOT the Next.js you know
+## Project
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+Training app for Plank's AI FDE course. Next.js (App Router) with TypeScript,
+Tailwind CSS v4 and shadcn/ui, managed with pnpm. CI runs `pnpm check` on every
+push to `main` and on every pull request; a change is done only when it passes.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Commands
 
-<!-- END:nextjs-agent-rules -->
+| Command | What it does |
+| --- | --- |
+| `pnpm install` | Install dependencies |
+| `pnpm dev` | Start the dev server at http://localhost:3000 |
+| `pnpm check` | ESLint, Prettier check, type generation, `tsc`, `next build` |
+| `pnpm format` | Fix formatting with Prettier |
+| `pnpm dlx shadcn@latest add <name>` | Add a shadcn/ui component |
 
-<!-- BEGIN:nextjs-agent-upgrade -->
+Run `pnpm check` before every commit.
 
-## Next.js upgrade reminders
+## Conventions
 
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+**Where files go**
+- `src/app/` — routes only: `page.tsx`, `layout.tsx`, `route.ts`, and files
+  used by one route alone.
+- `src/components/ui/` — shadcn/ui components. Add them with the shadcn CLI;
+  don't write them by hand.
+- `src/components/` — the app's own shared components.
+- `src/lib/` — shared logic and helpers with no UI.
+- Use the `@/` import alias, not long relative paths.
 
-<!-- END:nextjs-agent-upgrade -->
+**Server Components by default**
+A Server Component renders on the server and sends no JavaScript to the
+browser. Every component is one unless it needs state, effects, event handlers
+or browser APIs. Only then add `"use client"`, and put it on the smallest
+component that needs it, not on a page or layout. Fetch data in Server
+Components.
+
+**One module reads **`process.env`
+`src/lib/env.ts` is the only file that reads `process.env`. It checks that
+each variable is present and exports typed values; everything else imports
+from it. Secrets never go in variables prefixed `NEXT_PUBLIC_`, because those
+are sent to the browser.
+
+**Every change**
+- Keeps `pnpm check` passing.
+- Stays small and focused: one concern per commit.
